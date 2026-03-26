@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- ===== Admin Sidebar ===== -->
+<div th:fragment="sidebar-admin" class="sidebar">
+    <div class="sidebar-brand">
+        <span>📦</span> WMS Office Suppliers
+    </div>
+    <ul class="sidebar-nav">
+        <li class="nav-section">Administration</li>
+        <li><a th:href="@{/admin/dashboard}" th:classappend="${activePage == 'admin-dashboard'} ? 'active'">🏠
+                Dashboard</a></li>
+        <li><a th:href="@{/admin/warehouses}" th:classappend="${activePage == 'admin-warehouses'} ? 'active'">🏭
+                Warehouses</a></li>
+        <li><a th:href="@{/admin/users}" th:classappend="${activePage == 'admin-users'} ? 'active'">👥
+                Users</a></li>
+    </ul>
+    <div class="sidebar-footer">
+        <a th:href="@{/logout}">🚪 Logout</a>
+    </div>
+</div>
+
+<!-- ===== Warehouse Admin Sidebar ===== -->
+<div th:fragment="sidebar-warehouse" class="sidebar">
+    <div class="sidebar-brand">
+        <span>📦</span> WMS Office Suppliers
+    </div>
+    <ul class="sidebar-nav">
+        <li class="nav-section">Warehouse Management</li>
+        <li><a th:href="@{/warehouse/dashboard}" th:classappend="${activePage == 'warehouse-dashboard'} ? 'active'">🏠
+                Dashboard</a></li>
+        <li><a th:href="@{/warehouse/bins}" th:classappend="${activePage == 'warehouse-bins'} ? 'active'">📍 Bins</a>
+        </li>
+        <li><a th:href="@{/warehouse/products}" th:classappend="${activePage == 'warehouse-products'} ? 'active'">📋
+                Products</a></li>
+        <li><a th:href="@{/warehouse/uom-conversions}"
+                th:classappend="${activePage == 'warehouse-uom-conversions'} ? 'active'">🔄
+                UoM Conversions</a></li>
+        <li><a th:href="@{/warehouse/partners}" th:classappend="${activePage == 'warehouse-partners'} ? 'active'">🤝
+                Partners</a></li>
+    </ul>
+    <div class="sidebar-footer">
+        <a th:href="@{/logout}">🚪 Logout</a>
+    </div>
+</div>
+
+<!-- ===== Purchasing Sidebar ===== -->
+<div th:fragment="sidebar-purchasing" class="sidebar">
+    <div class="sidebar-brand">
+        <span>📦</span> WMS Office Suppliers
+    </div>
+    <ul class="sidebar-nav">
+        <li class="nav-section">Purchasing</li>
+        <li><a th:href="@{/purchasing/orders}" th:classappend="${activePage == 'purchasing-orders'} ? 'active'">📋
+                Purchase Orders</a></li>
+        <li><a th:href="@{/purchasing/requests}" th:classappend="${activePage == 'purchasing-requests'} ? 'active'">📝
+                Purchase Requests</a></li>
+        <li th:if="${loggedInUserRole == 'Purchasing Manager'}"><a th:href="@{/purchasing/approvals}"
+                th:classappend="${activePage == 'purchasing-approvals'} ? 'active'">✅
+                Approvals</a></li>
+    </ul>
+    <div class="sidebar-footer">
+        <a th:href="@{/logout}">🚪 Logout</a>
+    </div>
+</div>
+
+<!-- ===== Sales Sidebar ===== -->
+<div th:fragment="sidebar-sales" class="sidebar">
+    <div class="sidebar-brand">
+        <span>📦</span> WMS Office Suppliers
+    </div>
+    <ul class="sidebar-nav">
+        <li class="nav-section">Sales</li>
+        <li><a th:href="@{/sales/orders}" th:classappend="${activePage == 'sales-orders'} ? 'active'">📋
+                Sales Orders</a></li>
+        <li th:if="${loggedInUserRole == 'Sales Manager'}"><a th:href="@{/sales/approvals}"
+                th:classappend="${activePage == 'sales-approvals'} ? 'active'">✅
+                Approvals</a></li>
+    </ul>
+    <div class="sidebar-footer">
+        <a th:href="@{/logout}">🚪 Logout</a>
+    </div>
+</div>
+
+<!-- ===== Storekeeper Sidebar ===== -->
+<div th:fragment="sidebar-storekeeper" class="sidebar">
+    <div class="sidebar-brand">
+        <span>📦</span> WMS Office Suppliers
+    </div>
+    <ul class="sidebar-nav">
+        <li class="nav-section">Storekeeper</li>
+        <li><a th:href="@{/storekeeper/grn}" th:classappend="${activePage == 'storekeeper-grn'} ? 'active'">📥
+                Goods Receipt</a></li>
+        <li><a th:href="@{/storekeeper/gin}" th:classappend="${activePage == 'storekeeper-gin'} ? 'active'">📤
+                Goods Issue</a></li>
+        <li><a th:href="@{/transfer/internal}" th:classappend="${activePage == 'transfer-internal'} ? 'active'">🔄
+            Internal Transfer</a></li>
+    </ul>
+    <div class="sidebar-footer">
+        <a th:href="@{/logout}">🚪 Logout</a>
+    </div>
+</div>
+
+<!-- ===== Report / Warehouse Manager Sidebar ===== -->
+<div th:fragment="sidebar-report" class="sidebar">
+    <div class="sidebar-brand">
+        <span>📦</span> WMS Office Suppliers
+    </div>
+    <ul class="sidebar-nav">
+        <li class="nav-section">Reports</li>
+        <li><a th:href="@{/reports/inbound}" th:classappend="${activePage == 'report-inbound'} ? 'active'">📥
+            Inbound History</a></li>
+        <li><a th:href="@{/reports/outbound}" th:classappend="${activePage == 'report-outbound'} ? 'active'">📤
+            Outbound History</a></li>
+        <li><a th:href="@{/reports/inventory-balance}" th:classappend="${activePage == 'report-inventory'} ? 'active'">📊
+            Inventory Balance</a></li>
+
+        <li class="nav-section">Stock Transfer</li>
+        <li>
+            <a th:href="@{/transfer/internal}" th:classappend="${activePage == 'transfer-internal'} ? 'active'">
+                🔄 Internal Transfer
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/transfer/requests}" th:classappend="${activePage == 'transfer-requests'} ? 'active'">
+                📤 Transfer Orders
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/transfer/approvals}" th:classappend="${activePage == 'transfer-approvals'} ? 'active'">
+                ✅ TO Approvals
+            </a>
+        </li>
+    </ul>
+    <div class="sidebar-footer">
+        <a th:href="@{/logout}">🚪 Logout</a>
+    </div>
+</div>
+<!-- ===== Top bar =====-->
+<div th:fragment="topbar(title)" class="topbar">
+    <div class="topbar-title" th:text="${title}">Page Title</div>
+    <div class="topbar-user" th:text="${loggedInUserName != null} ? ${loggedInUserName} : ''">
+    </div>
+</div>
+
+<!-- ===== Alert Messages ===== -->
+<div th:fragment="alerts">
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+</div>
+
+</html>

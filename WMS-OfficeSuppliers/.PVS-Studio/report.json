@@ -1,0 +1,106 @@
+{
+  "version": 3,
+  "warnings": [
+    {
+      "code": "V064",
+      "cwe": 0,
+      "level": 0,
+      "positions": [
+        {
+          "file": "/Users/minhhai1209/SWP391/WMS-OfficeSuppliers/src/main/java/com/minhhai/wms/controller/sale/SOController.java",
+          "line": 90,
+          "endLine": 155,
+          "column": 19,
+          "endColumn": 5,
+          "navigation": {
+            "previousLine": -1807441331,
+            "currentLine": -1697112658,
+            "nextLine": 1964636057,
+            "columns": 0
+          }
+        }
+      ],
+      "message": "A code fragment cannot be analyzed with rule \u0027V6132\u0027.",
+      "projects": [],
+      "favorite": false,
+      "falseAlarm": false,
+      "analyzedSourceFiles": []
+    },
+    {
+      "code": "Renew",
+      "cwe": 0,
+      "level": 1,
+      "positions": [
+        {
+          "file": "",
+          "line": 1,
+          "endLine": 1,
+          "column": 1,
+          "endColumn": 1,
+          "navigation": {
+            "previousLine": 0,
+            "currentLine": 0,
+            "nextLine": 0,
+            "columns": 0
+          }
+        }
+      ],
+      "message": "Your license will expire in 4 days. Click \u0027Renew\u0027 to learn more or contact us via the Feedback form on our website.",
+      "projects": [],
+      "favorite": false,
+      "falseAlarm": false,
+      "analyzedSourceFiles": []
+    },
+    {
+      "code": "V6014",
+      "cwe": 393,
+      "level": 2,
+      "positions": [
+        {
+          "file": "/Users/minhhai1209/SWP391/WMS-OfficeSuppliers/src/main/java/com/minhhai/wms/controller/admin/BinController.java",
+          "line": 31,
+          "endLine": 62,
+          "column": 19,
+          "endColumn": 5,
+          "navigation": {
+            "previousLine": 117759,
+            "currentLine": 78385811,
+            "nextLine": -365695165,
+            "columns": 0
+          }
+        }
+      ],
+      "message": "It\u0027s odd that this method always returns one and the same value.",
+      "projects": [],
+      "favorite": false,
+      "falseAlarm": false,
+      "analyzedSourceFiles": []
+    },
+    {
+      "code": "V5305",
+      "cwe": 798,
+      "sastId": "OWASP-2.10.4",
+      "level": 3,
+      "positions": [
+        {
+          "file": "/Users/minhhai1209/SWP391/WMS-OfficeSuppliers/src/main/java/com/minhhai/wms/config/JpaConfig.java",
+          "line": 33,
+          "endLine": 33,
+          "column": 28,
+          "endColumn": 43,
+          "navigation": {
+            "previousLine": 1182191385,
+            "currentLine": 1277723286,
+            "nextLine": 0,
+            "columns": 0
+          }
+        }
+      ],
+      "message": "Storing credentials inside source code can lead to security issues.",
+      "projects": [],
+      "favorite": false,
+      "falseAlarm": false,
+      "analyzedSourceFiles": []
+    }
+  ]
+}
